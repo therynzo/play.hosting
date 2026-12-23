@@ -1,0 +1,157 @@
+@import '@pterodactyl/sdk/theme-entry.css';
+
+/* Palette sampled from the reference screenshots. */
+:root { --radius: 0.5rem; --layout-content-width: 66rem; --font-sans: Inter, ui-sans-serif, system-ui, sans-serif; --font-header: var(--font-sans); }
+
+.dark {
+    --background: #141414; --foreground: #e4e4e4; --card: #1c1c1c; --card-foreground: #e4e4e4;
+    --popover: #262626; --popover-foreground: #e4e4e4; --muted: #191919; --muted-foreground: #8b8c8e;
+    --secondary: #2a2a2a; --border: #2c2c2c; --input: #333333;
+    --primary: #b8922a; --primary-foreground: #ffffff; --ring: #eac971;
+    --sidebar: #0d0d0d; --sidebar-border: #232323;
+    --terminal-background: #090a0f;
+}
+.light {
+    --background: #f1f5f8; --foreground: #1e242a; --card: #ffffff; --card-foreground: #1e242a;
+    --popover: #e9edf0; --popover-foreground: #1e242a; --muted: #e7ebee; --muted-foreground: #636e7b;
+    --secondary: #e7ebee; --border: #dde2e6; --input: #cbd2d7;
+    --primary: #bb9223; --primary-foreground: #ffffff; --ring: #bb9223;
+    --sidebar: #f9fbfc; --sidebar-border: #e7ebee;
+    --terminal-background: #ffffff;
+}
+
+.ph-shell { min-height: 100dvh; background: var(--background); }
+.ph-side { width: 15rem; background: var(--sidebar); border-right: 1px solid var(--sidebar-border); }
+.ph-item { display: flex; width: 100%; align-items: center; gap: .65rem; border-radius: .5rem; border: 1px solid transparent; padding: .42rem .65rem; font-size: .8125rem; font-weight: 500; color: var(--foreground); text-decoration: none; cursor: pointer; background: transparent; }
+.ph-item svg { width: 1rem; height: 1rem; flex: none; color: var(--muted-foreground); }
+.ph-item:hover { background: var(--card); }
+.ph-item[data-status='active'] { background: var(--card); border-color: var(--border); }
+.ph-item[data-status='active'] svg { color: var(--primary); }
+.ph-group { padding: .9rem .65rem .25rem; font-size: .625rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+.ph-box { border: 1px solid var(--border); border-radius: .65rem; background: var(--card); }
+.ph-pill { border-radius: 999px; background: color-mix(in oklab, var(--primary) 18%, transparent); color: var(--primary); padding: 0 .4rem; font-size: .625rem; font-weight: 700; }
+.ph-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; padding: .65rem 1rem; border-bottom: 1px solid var(--sidebar-border); font-size: .8125rem; }
+
+/* Collapsed sidebar (large screens). */
+@media all {
+    .ph-side[data-collapsed='true'] { width: 4rem; }
+    .ph-side[data-collapsed='true'] :is(.ph-label, .ph-group, .ph-wide) { display: none; }
+    .ph-side[data-collapsed='true'] .ph-item { justify-content: center; }
+}
+
+/* Minecraft backdrop on the server Home page. */
+.ph-scenery { background: linear-gradient(color-mix(in oklab, var(--background) 82%, transparent), var(--background) 75%), url('./assets/jungle.jpg') top center / cover; }
+.light .ph-scenery { background: linear-gradient(color-mix(in oklab, var(--background) 25%, transparent), var(--background)), url('./assets/jungle.jpg') top center / cover; }
+
+/* Streamer mode hides addresses and e-mail until hovered. */
+html[data-ph-streamer] .ph-private { filter: blur(6px); }
+html[data-ph-streamer] .ph-private:hover { filter: none; }
+
+/* Sign-in pages: one narrow card under the logo. */
+.ph-auth { display: flex; min-height: 100dvh; flex-direction: column; align-items: center; justify-content: center; background: #0c0a09; padding: 1rem; }
+.light .ph-auth { background: var(--background); }
+.ph-auth main { width: 100%; max-width: 24rem; }
+.ph-auth main > div { width: 100% !important; max-width: none !important; padding: 0 !important; }
+.ph-auth .flex-none.select-none { display: none; }
+.ph-auth h2 { font-size: 1.125rem; }
+.ph-auth [class*='bg-card'] { border: 1px solid var(--border); padding: 1.5rem !important; margin: 0; }
+
+/* Sentence case and pill buttons, as in the reference. */
+[data-ui] , [data-ui] label, label { text-transform: none !important; letter-spacing: normal !important; }
+[data-ui='button'] { border-radius: 999px; font-weight: 600; }
+
+/* Sizing to match the reference at 1920px. */
+:root { --layout-content-width: 75.5rem; }
+.ph-side { width: 16rem; }
+.ph-item { padding: .62rem .75rem; font-size: .9rem; gap: .8rem; }
+.ph-item svg { width: 1.1rem; height: 1.1rem; }
+.ph-group { font-size: .72rem; padding: 1.1rem .75rem .35rem; }
+.ph-head { padding: .85rem 1rem; font-size: .9rem; }
+.ph-head-in { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; width: min(100%, 75.5rem); margin-inline: auto; }
+.ph-btn { display: inline-flex; align-items: center; gap: .4rem; border-radius: .6rem; padding: .45rem 1rem; font-weight: 600; background: var(--primary); color: #fff; cursor: pointer; }
+.ph-btn:disabled { opacity: .5; cursor: default; }
+
+/* Dashboard. */
+.ph-tool { display: inline-flex; min-width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; gap: .5rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--card); color: var(--foreground); cursor: pointer; }
+.ph-tool svg { width: 1.05rem; height: 1.05rem; }
+.ph-search { justify-content: flex-start; padding: 0 .8rem; min-width: min(20rem, 100%); }
+.ph-quick { display: flex; align-items: center; gap: .9rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--card); color: var(--foreground); padding: 1rem 1.1rem; text-decoration: none; }
+.ph-quick svg { color: var(--primary); }
+.ph-quick[data-kind='discord'] { background: #5865f2; color: #fff; border-color: transparent; }
+.ph-quick[data-kind='discord'] svg { color: #fff; }
+.ph-seg { display: flex; gap: .25rem; padding: .25rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--card); }
+.ph-seg button { padding: .25rem .7rem; border-radius: .45rem; font-size: .8rem; cursor: pointer; }
+.ph-seg button[aria-pressed='true'] { background: var(--secondary); }
+.ph-card { overflow: hidden; border: 1px solid var(--border); border-radius: .9rem; background: var(--card); }
+.ph-card-top { display: flex; width: 100%; flex-direction: column; gap: 1.25rem; padding: 1.25rem; text-align: left; cursor: pointer; background: linear-gradient(180deg, color-mix(in oklab, var(--card) 45%, transparent), var(--card)), url('./assets/jungle.jpg') center / cover; }
+.ph-metric-label { font-size: .7rem; letter-spacing: .05em; color: var(--muted-foreground); }
+.ph-metric { font-size: 1.35rem; font-weight: 700; }
+.ph-status { border-radius: .5rem; padding: .15rem .55rem; font-size: .75rem; text-transform: capitalize; background: var(--secondary); }
+.ph-status[data-status='running'] { background: #14532d; color: #bbf7d0; }
+.ph-status[data-status='suspended'] { background: #7f1d1d; color: #fecaca; }
+.ph-card-foot { display: flex; justify-content: center; gap: 1rem; padding: .65rem; border-top: 1px solid var(--border); }
+.ph-card-foot button { padding: .3rem; cursor: pointer; }
+.ph-card-foot button:disabled { opacity: .3; cursor: default; }
+.ph-card-foot svg { width: 1.05rem; height: 1.05rem; }
+.ph-search::after { content: 'Search servers'; color: var(--muted-foreground); font-size: .85rem; }
+
+/* Phones and tablets: the menu button stays at the top left while the page scrolls. */
+
+/* Phone layout, after the reference recording. */
+html[data-ph-mobile] .ph-desk { display: none; }
+html[data-ph-mobile] .ph-head { border-bottom: 0; padding: .75rem .75rem 0; }
+html[data-ph-mobile] .ph-head[data-home='true'] { display: none; }
+html[data-ph-mobile] .ph-head-in { flex-wrap: nowrap; justify-content: space-between; }
+html[data-ph-mobile] .ph-head-in > .ph-box { margin-left: 0; }
+html[data-ph-mobile] .ph-side { width: min(16rem, 82vw); }
+
+/* File manager. */
+.ph-files > .ph-fbar + .ph-fbar { border-top: 1px solid var(--border); }
+.ph-fbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .75rem; }
+.ph-input { height: 2.5rem; border: 1px solid var(--input); border-radius: .6rem; background: var(--muted); color: var(--foreground); padding: 0 .75rem; }
+.ph-storage { display: flex; align-items: center; gap: .6rem; font-size: .8rem; }
+.ph-storage span { width: 7rem; height: .4rem; border-radius: 1rem; background: var(--secondary); overflow: hidden; }
+.ph-storage i { display: block; height: 100%; min-width: .4rem; background: var(--primary); transition: width .5s; }
+.ph-wide-tools { display: flex; gap: 1rem; font-size: .85rem; font-weight: 600; }
+.ph-wide-tools button { cursor: pointer; }
+.ph-small-tools { display: none; }
+.ph-row { display: grid; width: 100%; grid-template-columns: 1.25rem minmax(0, 1fr) 7rem 8rem 2rem; align-items: center; gap: .75rem; padding: .65rem 1rem; border-bottom: 1px solid var(--border); font-size: .875rem; }
+.ph-row > svg { width: 1rem; height: 1rem; }
+.ph-row:hover { background: color-mix(in oklab, var(--secondary) 50%, transparent); }
+.ph-col { text-align: left; color: var(--muted-foreground); }
+.ph-menu { position: relative; }
+.ph-menu summary { list-style: none; cursor: pointer; }
+.ph-menu summary::-webkit-details-marker { display: none; }
+.ph-dots { display: flex; justify-content: center; }
+.ph-menu > div { position: absolute; right: 0; top: calc(100% + .25rem); z-index: 25; min-width: 12rem; padding: .35rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--popover); box-shadow: 0 10px 30px #0008; }
+.ph-menu > div button { display: block; width: 100%; text-align: left; padding: .5rem .7rem; border-radius: .4rem; font-size: .85rem; cursor: pointer; }
+.ph-menu > div button:hover { background: var(--secondary); }
+.ph-selbar { position: fixed; left: 50%; bottom: 1rem; z-index: 35; transform: translateX(-50%); display: flex; max-width: calc(100vw - 1rem); overflow-x: auto; gap: .4rem; padding: .5rem; border: 1px solid var(--border); border-radius: 999px; background: var(--popover); white-space: nowrap; font-size: .85rem; }
+.ph-selbar button { border-radius: 999px; padding: .4rem .8rem; background: var(--secondary); cursor: pointer; }
+.ph-overlay { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: #000a; padding: 1rem; }
+.ph-dialog { display: flex; flex-direction: column; gap: 1rem; width: min(28rem, 100%); max-height: 100%; overflow-y: auto; padding: 1.25rem; }
+html[data-ph-mobile] .ph-row { grid-template-columns: 1.25rem minmax(0, 1fr) 2.5rem; min-height: 3.25rem; padding: .5rem .75rem; }
+html[data-ph-mobile] .ph-col, html[data-ph-mobile] .ph-wide-tools { display: none; }
+html[data-ph-mobile] .ph-small-tools { display: block; }
+html[data-ph-mobile] .ph-storage { order: 3; width: 100%; }
+html[data-ph-mobile] .ph-storage span { flex: 1; }
+html[data-ph-mobile] .ph-files input[type='checkbox'] { width: 1.15rem; height: 1.15rem; }
+.ph-files input[type='checkbox'] { accent-color: var(--primary); }
+html[data-ph-mobile] .ph-selbar { flex-wrap: wrap; justify-content: center; width: calc(100vw - 1rem); border-radius: 1rem; white-space: nowrap; }
+html[data-ph-mobile] .ph-files:last-of-type { margin-bottom: 7rem; }
+
+html[data-ph-mobile] .ph-shell { padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
+
+/* Settings and MOTD. */
+.ph-card2 { display: flex; flex-direction: column; gap: .9rem; padding: 1.1rem; }
+.ph-label2 { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; font-weight: 600; }
+.ph-setting { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); padding-top: .9rem; font-size: .875rem; }
+.ph-setting code { font-size: .7rem; background: var(--secondary); border-radius: .3rem; padding: .1rem .35rem; }
+.ph-setting .ph-input { width: 14rem; max-width: 45%; flex: none; }
+.ph-toggle { appearance: none; position: relative; width: 2.75rem; height: 1.4rem; flex: none; border-radius: 999px; background: var(--input); cursor: pointer; }
+.ph-toggle::after { content: ''; position: absolute; top: .15rem; left: .15rem; width: 1.1rem; height: 1.1rem; border-radius: 999px; background: #fff; }
+.ph-toggle:checked { background: #d4ae55; }
+.ph-toggle:checked::after { left: 1.5rem; }
+.ph-swatch { width: 1.6rem; height: 1.6rem; border-radius: .35rem; border: 1px solid var(--border); cursor: pointer; }
+.ph-motd { background: #170f09; color: #aaa; border-radius: .5rem; padding: 1rem; font: 1rem/1.6 ui-monospace, monospace; white-space: pre; overflow-x: auto; min-height: 5rem; }
+.ph-area { height: auto; padding: .5rem .75rem; font-family: ui-monospace, monospace; }

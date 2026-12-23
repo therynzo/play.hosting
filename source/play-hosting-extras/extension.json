@@ -1,0 +1,89 @@
+{
+    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "id": "play-hosting-extras",
+    "name": "Play.Hosting Extras",
+    "version": "3.6.0",
+    "requires": {
+        "panel": "^2.0.0",
+        "sdk": ">=2.0.0 <3.0",
+        "php": "^8.3"
+    },
+    "provider": "PlayHostingExtras\\PlayHostingExtrasProvider",
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "prefix": "phe",
+        "screens": [
+            {
+                "id": "home",
+                "area": "server",
+                "path": "home",
+                "nav": {
+                    "label": "Home",
+                    "icon": "house",
+                    "order": 1,
+                    "group": "YOUR SERVER"
+                }
+            },
+            {
+                "id": "software",
+                "area": "server",
+                "path": "software",
+                "nav": {
+                    "label": "Software",
+                    "icon": "code",
+                    "order": 10,
+                    "group": "INSTALL"
+                }
+            },
+            {
+                "id": "modpacks",
+                "area": "server",
+                "path": "modpacks",
+                "nav": {
+                    "label": "Modpacks",
+                    "icon": "package",
+                    "order": 20,
+                    "group": "INSTALL"
+                }
+            },
+            {
+                "id": "plugins",
+                "area": "server",
+                "path": "plugins",
+                "nav": {
+                    "label": "Plugins",
+                    "icon": "plug",
+                    "order": 30,
+                    "group": "INSTALL"
+                }
+            },
+            {
+                "id": "marketplace",
+                "area": "server",
+                "path": "marketplace",
+                "nav": {
+                    "label": "Marketplace",
+                    "icon": "store",
+                    "order": 40,
+                    "group": "INSTALL"
+                }
+            },
+            {
+                "id": "players",
+                "area": "server",
+                "path": "players",
+                "nav": {
+                    "label": "Players",
+                    "icon": "user-round",
+                    "order": 50,
+                    "group": "TOOLS",
+                    "badge": "NEW"
+                }
+            }
+        ]
+    },
+    "icon": "icon.png",
+    "description": "Home, Software, Modpacks, Plugins, Marketplace and Players pages for Minecraft servers.",
+    "author": "Play.Hosting"
+}

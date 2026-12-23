@@ -1,0 +1,73 @@
+{
+    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "id": "play-hosting",
+    "type": "theme",
+    "name": "Play.Hosting",
+    "version": "4.11.0",
+    "requires": {
+        "panel": "^2.0.0",
+        "sdk": ">=2.0.0 <3.0"
+    },
+    "icon": "icon.png",
+    "ui": {
+        "entry": "dist/client.js"
+    },
+    "theme": {
+        "extends": "classic",
+        "stylesheet": "dist/theme.css",
+        "schemes": [
+            "dark",
+            "light"
+        ],
+        "settings": {
+            "logo": {
+                "type": "image",
+                "label": "Logo",
+                "token": "--brand-logo"
+            },
+            "support": {
+                "type": "text",
+                "label": "Support URL",
+                "help": "Sidebar link. Hidden when empty.",
+                "default": "",
+                "attribute": "data-ph-support"
+            },
+            "discord": {
+                "type": "text",
+                "label": "Discord URL",
+                "help": "Sidebar link. Hidden when empty.",
+                "default": "",
+                "attribute": "data-ph-discord"
+            },
+            "status": {
+                "type": "text",
+                "label": "Status page URL",
+                "help": "Sidebar link. Hidden when empty.",
+                "default": "",
+                "attribute": "data-ph-status"
+            },
+            "premium": {
+                "type": "text",
+                "label": "Premium server URL",
+                "help": "The \"Need a premium server?\" card. Hidden when empty.",
+                "default": "",
+                "attribute": "data-ph-premium"
+            },
+            "billing": {
+                "type": "text",
+                "label": "Billing area URL",
+                "help": "Dashboard card link.",
+                "default": "",
+                "attribute": "data-ph-billing"
+            },
+            "order": {
+                "type": "text",
+                "label": "New service URL",
+                "help": "Dashboard card link.",
+                "default": "",
+                "attribute": "data-ph-order"
+            }
+        }
+    },
+    "description": "Play.Hosting look for Panel 2.0: sidebar layout without a top bar."
+}
