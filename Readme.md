@@ -115,6 +115,13 @@ sudo bash uninstall.sh
 
 <div align="center">
 
+  ## 🐸 Showcase 
+
+  <img width="1912" height="912" alt="image" src="https://github.com/user-attachments/assets/26f2eb9c-cab0-493a-bf4e-754ff50fd4d7" />
+  <img width="1918" height="920" alt="image" src="https://github.com/user-attachments/assets/ad3bd29b-0cf3-4f30-ae81-22abaf58c178" />
+
+
+
 Developed by **[TheRynzo](https://github.com/therynzo)** · Inspired by **Play.hosting**
 
 <sub>An independent project, not affiliated with or endorsed by Play.hosting or Pterodactyl.</sub>
