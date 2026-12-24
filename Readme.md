@@ -19,7 +19,7 @@ A custom Play.Hosting theme and extension pack for **Pterodactyl Panel 2.0**. Sh
 
 [Install](#install) · [What's inside](#whats-inside) · [Notes](#notes) · [Update & remove](#update--remove) · [Fixes](#common-fixes)
 
-## ◈ Install
+## 🐸 Install
 
 You need Pterodactyl Panel 2.0, root access, `git` and `unzip`.
 
@@ -45,7 +45,7 @@ The installer removes older injected theme files, installs both extensions, acti
 2. Go to **Admin → Themes** and activate **Play.Hosting**.
 3. Add your logo and links in the theme settings.
 
-## ✦ What's inside
+## 🐸 What's inside
 
 | File | Ver | Role |
 | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ The installer removes older injected theme files, installs both extensions, acti
 | `install.sh` | — | Cleans old Blade injections, installs & enables extensions, activates theme, fixes ownership |
 | `uninstall.sh` | — | Resets the theme and removes both extensions |
 
-## ◇ Notes
+## 🐸 Notes
 
 - **Software** downloads **Paper**, **Purpur**, **Fabric**, or **Vanilla** straight over your server jar. Forge and NeoForge need their own installers, so they aren't bundled here.
 - **Plugins & Marketplace (datapacks)** pull directly from **Modrinth**. Dependencies aren't auto-installed yet.
@@ -63,7 +63,7 @@ The installer removes older injected theme files, installs both extensions, acti
 - **Sign-up** adds a "Create an account" link on the login page. New accounts get no servers and are never admins. It's rate-limited to 5 attempts per 10 minutes per visitor, with no captcha or email verification — disable it under **Admin → Extensions → Play.Hosting Extras → Settings** if you don't want open registration.
 - No "limbo / Pause now" banner, linked accounts, or CurseForge/FTB — those are tied to the original host, not the panel itself.
 
-## ▸ Repo layout
+## 🐸 Repo layout
 
 ```text
 play.hosting/
@@ -95,7 +95,7 @@ Uninstall (from the `play.hosting` folder):
 sudo bash uninstall.sh
 ```
 
-## ⌖ Common fixes
+## 🐸 Common fixes
 
 - **`No panel at /var/www/pterodactyl`** → pass `--path=/your/panel` to `install.sh`.
 - **`cp: cannot stat '*.pteroext'`** → unzip the package and run `install.sh` from inside `play-hosting-theme`.
