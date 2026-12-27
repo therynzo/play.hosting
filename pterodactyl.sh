@@ -25,8 +25,8 @@ cat << "EOF"
                                               |___/                  
 EOF
 echo -e "${NC}"
-echo -e "${YELLOW}  Automated Pterodactyl Panel v2.0 Installer & Auto-Fixer${NC}"
-echo -e "${CYAN}  ----------------------------------------------------------${NC}"
+echo -e "${YELLOW}  Automated Pterodactyl Panel v2.0 Installer & All-in-One Auto-Fixer${NC}"
+echo -e "${CYAN}  ------------------------------------------------------------------${NC}"
 echo ""
 
 # Interactive Prompts
@@ -68,7 +68,7 @@ DB_USER="pterodactyl"
 DB_PASS="$(openssl rand -base64 18 | tr -dc 'a-zA-Z0-9' | head -c 20)"
 
 echo -e "\n${CYAN}[1/8] Fixing apt repositories & installing dependencies...${NC}"
-# Fix unsigned Redis repo GPG error
+# Fix unsigned Redis repo GPG error (NO_PUBKEY)
 rm -f /etc/apt/sources.list.d/redis*.list
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
@@ -108,13 +108,11 @@ fi
 
 chmod -R 755 storage/* bootstrap/cache/
 
-echo -e "\n${CYAN}[5/8] Configuring .env & generating APP_KEY...${NC}"
+echo -e "\n${CYAN}[5/8] Configuring .env (APP_KEY, APP_ENVIRONMENT_ONLY, TRUSTED_PROXIES)...${NC}"
 if [[ ! -f .env ]]; then
     cp .env.example .env
 fi
 
-# Generate APP_KEY directly via openssl to avoid MissingAppKeyException on boot
-APP_KEY="base64:$(openssl rand -base64 32)"
 set_env() {
     local key="$1"
     local val="$2"
@@ -125,10 +123,16 @@ set_env() {
     fi
 }
 
+# Generate APP_KEY directly via openssl to avoid MissingAppKeyException on boot
+CURRENT_KEY=$(grep '^APP_KEY=' .env | cut -d '=' -f2- || true)
+if [[ -z "$CURRENT_KEY" ]]; then
+    set_env "APP_KEY" "base64:$(openssl rand -base64 32)"
+fi
+
 set_env "APP_ENV" "production"
 set_env "APP_DEBUG" "false"
-set_env "APP_KEY" "${APP_KEY}"
 set_env "APP_URL" "https://${PANEL_DOMAIN}"
+set_env "APP_ENVIRONMENT_ONLY" "false"
 set_env "TRUSTED_PROXIES" "*"
 set_env "DB_CONNECTION" "mysql"
 set_env "DB_HOST" "127.0.0.1"
@@ -147,7 +151,7 @@ COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-
 
 php artisan migrate --seed --force
 
-# Create Admin User
+# Create Admin User (skip error if already exists)
 php artisan p:user:make \
     --email="${ADMIN_EMAIL}" \
     --username="${ADMIN_USER}" \
@@ -157,12 +161,12 @@ php artisan p:user:make \
     --admin=1 \
     --no-interaction || true
 
-echo -e "\n${CYAN}[7/8] Fixing permissions, queue worker & crontab...${NC}"
+echo -e "\n${CYAN}[7/8] Fixing permissions, queue worker (pteroq) & crontab...${NC}"
 rm -rf storage/framework/cache/data/*
 chown -R www-data:www-data /var/www/pterodactyl
 chmod -R 775 storage bootstrap/cache
 
-# Clear caches as www-data so root never locks out the web server
+# Always clear caches as www-data so root never locks out the web server
 sudo -u www-data php artisan config:clear
 sudo -u www-data php artisan cache:clear
 sudo -u www-data php artisan view:clear
@@ -171,7 +175,7 @@ sudo -u www-data php artisan route:clear
 # Setup cron job for www-data
 (crontab -u www-data -l 2>/dev/null | grep -v "pterodactyl/artisan" ; echo "* * * * * php /var/www/pterodactyl/artisan schedule:run >> /dev/null 2>&1") | crontab -u www-data -
 
-# Setup pteroq systemd service
+# Create & start pteroq systemd service
 cat <<EOF > /etc/systemd/system/pteroq.service
 [Unit]
 Description=Pterodactyl Queue Worker
@@ -193,9 +197,14 @@ EOF
 systemctl daemon-reload
 systemctl enable --now pteroq
 
-echo -e "\n${CYAN}[8/8] Configuring Nginx (auto-removing default welcome page)...${NC}"
-rm -f /etc/nginx/sites-enabled/default
-PHP_SOCK=$(ls /run/php/php*-fpm.sock | sort -V | tail -n 1)
+echo -e "\n${CYAN}[8/8] Configuring Nginx (removing default page & fixing symlinks)...${NC}"
+rm -f /etc/nginx/sites-enabled/default /etc/nginx/sites-enabled/pterodactyl.conf
+PHP_SOCK=$(ls /run/php/php*-fpm.sock 2>/dev/null | sort -V | tail -n 1)
+
+if [[ -z "$PHP_SOCK" ]]; then
+    systemctl restart php8.3-fpm
+    PHP_SOCK=$(ls /run/php/php*-fpm.sock 2>/dev/null | sort -V | tail -n 1)
+fi
 
 cat <<EOF > /etc/nginx/sites-available/pterodactyl.conf
 server {
@@ -246,14 +255,14 @@ nginx -t
 systemctl restart php8.3-fpm nginx pteroq
 
 echo ""
-echo -e "${GREEN}==========================================================${NC}"
-echo -e "${GREEN}  Pterodactyl Panel v2.0 Installed Successfully!${NC}"
-echo -e "${GREEN}==========================================================${NC}"
+echo -e "${GREEN}==================================================================${NC}"
+echo -e "${GREEN}  Pterodactyl Panel v2.0 Installed & Auto-Fixed Successfully!${NC}"
+echo -e "${GREEN}==================================================================${NC}"
 echo -e "  Panel URL   : ${CYAN}https://${PANEL_DOMAIN}${NC}"
 echo -e "  Admin User  : ${CYAN}${ADMIN_USER}${NC}"
 echo -e "  Admin Email : ${CYAN}${ADMIN_EMAIL}${NC}"
 echo -e "  DB Password : ${CYAN}${DB_PASS}${NC} (saved in /var/www/pterodactyl/.env)"
 echo ""
 echo -e "${YELLOW}  Cloudflare Tunnel Setup:${NC}"
-echo -e "  Route ${PANEL_DOMAIN} -> ${GREEN}http://localhost:80${NC}"
-echo -e "${GREEN}==========================================================${NC}"
+echo -e "  Route ${PANEL_DOMAIN} -> ${GREEN}http://localhost:80${NC} (do NOT use https://localhost)"
+echo -e "${GREEN}==================================================================${NC}"
